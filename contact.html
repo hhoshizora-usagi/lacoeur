@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ｜合同会社ラ・クール</title>
+<meta name="description" content="合同会社ラ・クールへのお問い合わせ。ロゴ・印刷物・ホームページ・写真・動画のご相談はこちらから。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<!-- ===== ヘッダー ===== -->
+<header id="header">
+  <a href="index.html" class="logo" aria-label="合同会社ラ・クール トップへ"><img src="img/logo_header.webp" width="550" height="150" alt="合同会社ラ・クール La Coeur"></a>
+  <nav id="global_menu" aria-label="メインメニュー">
+    <ul>
+      <li><a href="index.html#about">ABOUT</a></li>
+      <li><a href="index.html#service">SERVICE</a></li>
+      <li><a href="index.html#point">POINT</a></li>
+      <li><a href="index.html#price">PRICE</a></li>
+      <li><a href="index.html#pickup">PICKUP</a></li>
+      <li><a href="index.html#flow">FLOW</a></li>
+      <li><a href="company.html">COMPANY</a></li>
+      <li><a href="contact.html" class="current" aria-current="page">CONTACT</a></li>
+    </ul>
+  </nav>
+  <button id="menu_button" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="global_menu"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<section class="page_header">
+  <div class="wrap">
+    <h1 class="inview"><span class="headline">CONTACT</span><span class="sub_title">お問い合わせ</span></h1>
+    <ol class="breadcrumb inview" aria-label="現在地"><li><a href="index.html">HOME</a></li><li aria-current="page">お問い合わせ</li></ol>
+  </div>
+</section>
+
+<section class="sec gray">
+  <div class="wrap">
+    <div class="title_area inview">
+      <h2 style="color:var(--ink);font-size:clamp(22px,2.2vw,30px);line-height:1.7;font-weight:700">あなたの「伝えたい」を<br>トータルにデザインします。</h2>
+      <p class="desc">パンフレットやWeb、ロゴ、チラシ、看板、動画など、まだ形になっていないご相談も、まずはお気軽にお聞かせください。</p>
+    </div>
+    <div class="contact_layout">
+      <form class="contact_form inview" id="contact_form" novalidate>
+        <div class="row2">
+          <label><span class="lt">お名前<span class="req">必須</span></span><input type="text" name="name" autocomplete="name" placeholder="山田 花子" required></label>
+          <label><span class="lt">会社名・店舗名<span class="opt">任意</span></span><input type="text" name="company" autocomplete="organization" placeholder="〇〇株式会社"></label>
+        </div>
+        <div class="row2">
+          <label><span class="lt">メールアドレス<span class="req">必須</span></span><input type="email" name="email" autocomplete="email" placeholder="name@example.com" required></label>
+          <label><span class="lt">電話番号<span class="opt">任意</span></span><input type="tel" name="tel" autocomplete="tel" placeholder="06-0000-0000"></label>
+        </div>
+        <div class="row2">
+          <label><span class="lt">ご相談の内容</span>
+            <select name="type">
+              <option>ロゴマーク</option>
+              <option>名刺・カード</option>
+              <option>リーフレット・パンフレット</option>
+              <option>看板・展示会ツール・ノベルティ</option>
+              <option>ホームページ</option>
+              <option>写真撮影・動画</option>
+              <option>2点以上のセット（10%OFF）</option>
+              <option>採用活動総合サポート</option>
+              <option>その他・まだ決まっていない</option>
+            </select>
+          </label>
+          <label><span class="lt">ご予算</span>
+            <select name="budget">
+              <option>未定・相談したい</option>
+              <option>〜5万円</option>
+              <option>5〜10万円</option>
+              <option>10〜30万円</option>
+              <option>30万円〜</option>
+            </select>
+          </label>
+        </div>
+        <label><span class="lt">ご希望の納期<span class="opt">任意</span></span><input type="text" name="deadline" placeholder="例：2027年3月末まで"></label>
+        <label><span class="lt">メッセージ<span class="req">必須</span></span><textarea name="message" rows="7" placeholder="作りたいもの、伝えたいこと、使う場面などをご記入ください。" required></textarea></label>
+        <p class="note" id="form_note" role="status">※ 送信するとお使いのメールソフトが開きます。内容を確認して送ってください。</p>
+        <button type="submit" class="arrow_link">内容を確認して送信<span class="circle" aria-hidden="true"></span></button>
+      </form>
+      <aside class="contact_side inview">
+        <div class="side_box">
+          <h3>MAIL<span>メールでのお問い合わせ</span></h3>
+          <p><a href="mailto:info@lacoeur-inc.com">info@lacoeur-inc.com</a></p>
+        </div>
+        <div class="side_box gold">
+          <h3>CONSULT<span>こんなご相談もどうぞ</span></h3>
+          <ul>
+            <li>何から作ればいいか分からない</li>
+            <li>ご予算の範囲でできることを知りたい</li>
+            <li>納品後の運用やSNSでの届け方</li>
+          </ul>
+        </div>
+        <div class="side_box">
+          <h3>FLOW<span>ご利用の流れ</span></h3>
+          <p>お問い合わせ → ヒアリング・お見積もり → デザインのご提案 → 修正・最終確認 → 納品・運用サポート</p>
+          <p><a href="index.html#flow">くわしく見る</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div id="contact_banner">
+  <a href="company.html"><span class="big">COMPANY<span class="circle" aria-hidden="true"></span></span><span class="small">会社概要</span></a>
+  <a href="index.html"><span class="big">HOME<span class="circle" aria-hidden="true"></span></span><span class="small">トップページへ</span></a>
+</div>
+
+</main>
+
+<!-- ===== フッター ===== -->
+<footer id="footer">
+  <div class="info wrap">
+    <img src="img/logo_header.webp" width="550" height="150" alt="合同会社ラ・クール La Coeur" loading="lazy">
+    <p>合同会社ラ・クール　〒661-0979 兵庫県尼崎市上坂部二丁目24番20-708</p>
+  </div>
+  <nav class="menu" aria-label="フッターメニュー">
+    <ul class="wrap">
+      <li><a href="index.html#service">サービス</a></li><li><a href="index.html#price">価格</a></li><li><a href="index.html#pickup">おすすめ</a></li><li><a href="index.html#flow">ご利用の流れ</a></li><li><a href="company.html">会社概要</a></li><li><a href="contact.html">お問い合わせ</a></li>
+    </ul>
+  </nav>
+  <p id="copyright"><span class="wrap"><span>&copy; 2026 La Coeur LLC.</span><span>Design with heart.</span></span></p>
+</footer>
+
+<a href="#top" id="return_top" aria-label="ページの先頭へ"></a>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+(function(){
+  document.documentElement.classList.add('js');
+
+  // スマホメニュー
+  var btn=document.getElementById('menu_button');
+  btn.addEventListener('click',function(){
+    var open=document.body.classList.toggle('menu_open');
+    btn.setAttribute('aria-expanded',open);
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  });
+  document.querySelectorAll('#global_menu a').forEach(function(a){
+    a.addEventListener('click',function(){document.body.classList.remove('menu_open');btn.setAttribute('aria-expanded','false');});
+  });
+
+  // スクロールで表示（GENESISの inview）
+  var items=document.querySelectorAll('.inview');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('animate');io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  }else{items.forEach(function(el){el.classList.add('animate');});}
+
+  // ページトップ＋メニューの現在地（トップページのみ）
+  var top=document.getElementById('return_top');
+  var links=[].slice.call(document.querySelectorAll('#global_menu a[href^="#"]'));
+  function onScroll(){
+    top.classList.toggle('show',window.scrollY>600);
+    if(!links.length)return;
+    var y=window.scrollY+120,cur=null;
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.offsetTop<=y)cur=a;});
+    links.forEach(function(a){a.classList.toggle('current',a===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // お問い合わせ：メールソフトを開く
+  var form=document.getElementById('contact_form');
+  if(!form)return;
+  var note=document.getElementById('form_note');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var f=form.elements;
+    if(!f.name.value.trim()||!f.email.value.trim()||!f.message.value.trim()){
+      note.textContent='※ お名前・メールアドレス・メッセージを入力してください。';note.style.color='#a2566f';return;
+    }
+    var lines=['お名前：'+f.name.value];
+    if(f.company.value.trim())lines.push('会社名・店舗名：'+f.company.value);
+    lines.push('メールアドレス：'+f.email.value);
+    if(f.tel.value.trim())lines.push('電話番号：'+f.tel.value);
+    lines.push('ご相談の内容：'+f.type.value,'ご予算：'+f.budget.value);
+    if(f.deadline.value.trim())lines.push('ご希望の納期：'+f.deadline.value);
+    var body=lines.join('\n')+'\n\n'+f.message.value;
+    location.href='mailto:info@lacoeur-inc.com?subject='+encodeURIComponent('【お問い合わせ】'+f.type.value)+'&body='+encodeURIComponent(body);
+    note.textContent='※ メールソフトが開きます。内容を確認して送信してください。';note.style.color='';
+  });
+})();
