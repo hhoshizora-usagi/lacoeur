@@ -22,16 +22,22 @@
   }else{items.forEach(function(el){el.classList.add('animate');});}
 
   // サービスのタブ切り替え
-  var tabs=[].slice.call(document.querySelectorAll('.svc_tablist [role="tab"]'));
-  function select(t,focus){
+  var tabs=[].slice.call(document.querySelectorAll('.service_cards [role="tab"]'));
+  function select(t,focus,scroll){
     tabs.forEach(function(b){
       var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
       document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
     });
+    document.querySelectorAll('.svc_photo').forEach(function(f){f.classList.toggle('on',f.getAttribute('data-panel')===t.getAttribute('aria-controls'));});
     if(focus)t.focus();
+    if(scroll&&window.innerWidth<=900){
+      var pn=document.getElementById(t.getAttribute('aria-controls'));
+      var r=pn.getBoundingClientRect();
+      if(r.top>window.innerHeight*.75)window.scrollBy({top:r.top-window.innerHeight*.35,behavior:'smooth'});
+    }
   }
   tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){select(t);});
+    t.addEventListener('click',function(){select(t,false,true);});
     t.addEventListener('keydown',function(e){
       var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
       if(n){e.preventDefault();select(tabs[(i+n+tabs.length)%tabs.length],true);}

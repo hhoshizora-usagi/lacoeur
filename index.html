@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>合同会社ラ・クール｜プロのデザインを、もっと身近に。</title>
 <meta name="description" content="合同会社ラ・クールは、ロゴ・名刺・パンフレットからホームページ、写真・動画まで、伝えたいことをカタチにするデザインをトータルでサポートします。">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body id="top">
 
@@ -62,26 +62,39 @@
       <h2><span class="headline">SERVICE</span><span class="sub_title">サービス一覧</span></h2>
       <p class="desc">ロゴマーク、名刺・カード、リーフレット、パンフレット、看板、展示会ツール、ノベルティ、ホームページ、写真撮影、動画まで。伝えたいことをカタチにするさまざまなデザインを、トータルでサポートします。</p>
     </div>
-    <div class="service_cards inview">
-      <div class="service_card" style="--tint:rgba(31,42,72,.82)">
-        <img src="img/atelier.webp" width="1536" height="1024" alt="紙の色見本を広げ、草花のマークを鉛筆で描く様子" loading="lazy">
-        <div class="text"><h3>BRANDING</h3><p>ロゴ・名刺・カード</p></div>
-      </div>
-      <div class="service_card" style="--tint:rgba(162,86,111,.82)">
-        <img src="img/poire.webp" width="1774" height="887" alt="洋梨の花を描いた菓子箱と三つ折りのリーフレット" loading="lazy" style="object-position:30% center">
-        <div class="text"><h3>GRAPHIC</h3><p>リーフレット・パンフレット・看板</p></div>
-      </div>
-      <div class="service_card" style="--tint:rgba(120,98,62,.82)">
-        <img src="img/nami.webp" width="1536" height="1024" alt="海の写真を大きく使ったウェブサイトを表示したノートパソコン" loading="lazy" style="object-position:45% center">
-        <div class="text"><h3>WEB</h3><p>ホームページ・写真・動画</p></div>
-      </div>
-    </div>
     <div class="svc_tabs inview">
-      <div class="svc_tablist" role="tablist" aria-label="サービスの種類">
-        <button type="button" role="tab" id="tab-branding" aria-controls="panel-branding" aria-selected="true" style="--c:var(--ink)"><span lang="en">BRANDING</span><small>3 items</small></button>
-        <button type="button" role="tab" id="tab-graphic" aria-controls="panel-graphic" aria-selected="false" style="--c:var(--accent)"><span lang="en">GRAPHIC</span><small>4 items</small></button>
-        <button type="button" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false" style="--c:var(--gold)"><span lang="en">WEB</span><small>3 items</small></button>
+      <div class="svc_visual">
+        <div class="svc_photos">
+          <figure class="svc_photo on" data-panel="panel-branding" style="--tint:rgba(31,42,72,.82);--c:var(--ink)">
+            <img src="img/atelier.webp" width="1536" height="1024" alt="" loading="lazy">
+            <figcaption><span class="en" lang="en">BRANDING</span><span class="jp">ロゴ・名刺・カード</span></figcaption>
+          </figure>
+          <figure class="svc_photo" data-panel="panel-graphic" style="--tint:rgba(162,86,111,.82);--c:var(--accent)">
+            <img src="img/poire.webp" width="1774" height="887" alt="" loading="lazy" style="object-position:30% center">
+            <figcaption><span class="en" lang="en">GRAPHIC</span><span class="jp">リーフレット・パンフレット・看板</span></figcaption>
+          </figure>
+          <figure class="svc_photo" data-panel="panel-web" style="--tint:rgba(120,98,62,.82);--c:var(--gold)">
+            <img src="img/nami.webp" width="1536" height="1024" alt="" loading="lazy" style="object-position:45% center">
+            <figcaption><span class="en" lang="en">WEB</span><span class="jp">ホームページ・写真・動画</span></figcaption>
+          </figure>
+        </div>
+        <div class="service_cards" role="tablist" aria-label="サービスの種類（写真を押すと一覧が切り替わります）">
+          <button type="button" class="service_card" role="tab" id="tab-branding" aria-controls="panel-branding" aria-selected="true" style="--c:var(--ink)">
+            <img src="img/atelier.webp" width="1536" height="1024" alt="" loading="lazy">
+            <span class="lbl" lang="en">BRANDING</span><span class="cnt" lang="en">3 items</span>
+          </button>
+          <button type="button" class="service_card" role="tab" id="tab-graphic" aria-controls="panel-graphic" aria-selected="false" style="--c:var(--accent)">
+            <img src="img/poire.webp" width="1774" height="887" alt="" loading="lazy" style="object-position:30% center">
+            <span class="lbl" lang="en">GRAPHIC</span><span class="cnt" lang="en">4 items</span>
+          </button>
+          <button type="button" class="service_card" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false" style="--c:var(--gold)">
+            <img src="img/nami.webp" width="1536" height="1024" alt="" loading="lazy" style="object-position:45% center">
+            <span class="lbl" lang="en">WEB</span><span class="cnt" lang="en">3 items</span>
+          </button>
+        </div>
+        <p class="svc_hint">写真を押すと、<span class="pc">右</span><span class="sp">下</span>の一覧が切り替わります</p>
       </div>
+      <div class="svc_panels">
       <div class="svc_panel" role="tabpanel" id="panel-branding" aria-labelledby="tab-branding" style="--c:var(--ink)">
         <div class="svc_head"><p class="en" lang="en">BRANDING</p><p class="jp">ブランディング</p><p class="lst">ロゴ・名刺・カード・ノベルティ</p></div>
         <ul class="svc_rows">
@@ -106,6 +119,7 @@
             <li><h3>写真撮影</h3><p>商品やお店、働く人の雰囲気が伝わる写真を撮影します。</p><a href="contact.html" class="ask" aria-label="写真撮影について相談する"></a></li>
             <li><h3>動画</h3><p>SNSやホームページで使える、短い紹介動画を制作します。</p><a href="contact.html" class="ask" aria-label="動画について相談する"></a></li>
         </ul>
+      </div>
       </div>
     </div>
   </div>
@@ -221,6 +235,6 @@
 
 <a href="#top" id="return_top" aria-label="ページの先頭へ"></a>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
