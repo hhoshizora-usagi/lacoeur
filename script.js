@@ -21,6 +21,24 @@
     items.forEach(function(el){io.observe(el);});
   }else{items.forEach(function(el){el.classList.add('animate');});}
 
+  // サービスのタブ切り替え
+  var tabs=[].slice.call(document.querySelectorAll('.svc_tablist [role="tab"]'));
+  function select(t,focus){
+    tabs.forEach(function(b){
+      var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t);});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(n){e.preventDefault();select(tabs[(i+n+tabs.length)%tabs.length],true);}
+    });
+  });
+  if(tabs.length)select(tabs[0]);
+
   // ページトップ＋メニューの現在地（トップページのみ）
   var top=document.getElementById('return_top');
   var links=[].slice.call(document.querySelectorAll('#global_menu a[href^="#"]'));

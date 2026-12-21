@@ -76,19 +76,38 @@
         <div class="text"><h3>WEB</h3><p>ホームページ・写真・動画</p></div>
       </div>
     </div>
-    <p class="service_legend inview" aria-hidden="true"><span style="--c:var(--ink)">BRANDING</span><span style="--c:var(--accent)">GRAPHIC</span><span style="--c:var(--gold)">WEB</span></p>
-    <ol class="service_list inview">
-      <li data-cat="branding"><em aria-hidden="true">01</em><span class="cat">BRANDING</span><h3>ロゴマーク</h3><p>お店や会社の想いを伺い、看板からシールまで使いやすいマークに仕上げます。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="branding"><em aria-hidden="true">02</em><span class="cat">BRANDING</span><h3>名刺・カード</h3><p>手渡す場面を思い浮かべて、名刺やショップカードをデザインします。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="graphic"><em aria-hidden="true">03</em><span class="cat">GRAPHIC</span><h3>リーフレット</h3><p>お店の案内や季節のメニューを、一枚で伝わる紙面にまとめます。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="graphic"><em aria-hidden="true">04</em><span class="cat">GRAPHIC</span><h3>パンフレット</h3><p>会社案内や採用案内を、ページ構成からお手伝いします。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="graphic"><em aria-hidden="true">05</em><span class="cat">GRAPHIC</span><h3>看板</h3><p>遠くからでも目に留まる、お店の顔になる看板をつくります。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="graphic"><em aria-hidden="true">06</em><span class="cat">GRAPHIC</span><h3>展示会ツール</h3><p>ブースのパネルや配布物を、統一したデザインでそろえます。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="branding"><em aria-hidden="true">07</em><span class="cat">BRANDING</span><h3>ノベルティ</h3><p>受け取った方に長く使ってもらえる、記念品やグッズを企画します。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="web"><em aria-hidden="true">08</em><span class="cat">WEB</span><h3>ホームページ</h3><p>知りたい情報からお問い合わせまで、迷わず進めるサイトを設計します。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="web"><em aria-hidden="true">09</em><span class="cat">WEB</span><h3>写真撮影</h3><p>商品やお店、働く人の雰囲気が伝わる写真を撮影します。</p><span class="go" aria-hidden="true"></span></li>
-      <li data-cat="web"><em aria-hidden="true">10</em><span class="cat">WEB</span><h3>動画</h3><p>SNSやホームページで使える、短い紹介動画を制作します。</p><span class="go" aria-hidden="true"></span></li>
-    </ol>
+    <div class="svc_tabs inview">
+      <div class="svc_tablist" role="tablist" aria-label="サービスの種類">
+        <button type="button" role="tab" id="tab-branding" aria-controls="panel-branding" aria-selected="true" style="--c:var(--ink)"><span lang="en">BRANDING</span><small>3 items</small></button>
+        <button type="button" role="tab" id="tab-graphic" aria-controls="panel-graphic" aria-selected="false" style="--c:var(--accent)"><span lang="en">GRAPHIC</span><small>4 items</small></button>
+        <button type="button" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false" style="--c:var(--gold)"><span lang="en">WEB</span><small>3 items</small></button>
+      </div>
+      <div class="svc_panel" role="tabpanel" id="panel-branding" aria-labelledby="tab-branding" style="--c:var(--ink)">
+        <div class="svc_head"><p class="en" lang="en">BRANDING</p><p class="jp">ブランディング</p><p class="lst">ロゴ・名刺・カード・ノベルティ</p></div>
+        <ul class="svc_rows">
+            <li><h3>ロゴマーク</h3><p>お店や会社の想いを伺い、看板からシールまで使いやすいマークに仕上げます。</p><a href="contact.html" class="ask" aria-label="ロゴマークについて相談する"></a></li>
+            <li><h3>名刺・カード</h3><p>手渡す場面を思い浮かべて、名刺やショップカードをデザインします。</p><a href="contact.html" class="ask" aria-label="名刺・カードについて相談する"></a></li>
+            <li><h3>ノベルティ</h3><p>受け取った方に長く使ってもらえる、記念品やグッズを企画します。</p><a href="contact.html" class="ask" aria-label="ノベルティについて相談する"></a></li>
+        </ul>
+      </div>
+      <div class="svc_panel" role="tabpanel" id="panel-graphic" aria-labelledby="tab-graphic" style="--c:var(--accent)">
+        <div class="svc_head"><p class="en" lang="en">GRAPHIC</p><p class="jp">グラフィック</p><p class="lst">リーフレット・パンフレット・看板・展示会ツール</p></div>
+        <ul class="svc_rows">
+            <li><h3>リーフレット</h3><p>お店の案内や季節のメニューを、一枚で伝わる紙面にまとめます。</p><a href="contact.html" class="ask" aria-label="リーフレットについて相談する"></a></li>
+            <li><h3>パンフレット</h3><p>会社案内や採用案内を、ページ構成からお手伝いします。</p><a href="contact.html" class="ask" aria-label="パンフレットについて相談する"></a></li>
+            <li><h3>看板</h3><p>遠くからでも目に留まる、お店の顔になる看板をつくります。</p><a href="contact.html" class="ask" aria-label="看板について相談する"></a></li>
+            <li><h3>展示会ツール</h3><p>ブースのパネルや配布物を、統一したデザインでそろえます。</p><a href="contact.html" class="ask" aria-label="展示会ツールについて相談する"></a></li>
+        </ul>
+      </div>
+      <div class="svc_panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" style="--c:var(--gold)">
+        <div class="svc_head"><p class="en" lang="en">WEB</p><p class="jp">ウェブ・映像</p><p class="lst">ホームページ・写真撮影・動画</p></div>
+        <ul class="svc_rows">
+            <li><h3>ホームページ</h3><p>知りたい情報からお問い合わせまで、迷わず進めるサイトを設計します。</p><a href="contact.html" class="ask" aria-label="ホームページについて相談する"></a></li>
+            <li><h3>写真撮影</h3><p>商品やお店、働く人の雰囲気が伝わる写真を撮影します。</p><a href="contact.html" class="ask" aria-label="写真撮影について相談する"></a></li>
+            <li><h3>動画</h3><p>SNSやホームページで使える、短い紹介動画を制作します。</p><a href="contact.html" class="ask" aria-label="動画について相談する"></a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
