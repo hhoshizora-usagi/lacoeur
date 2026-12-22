@@ -408,18 +408,19 @@ ul,ol{list-style:none}
 @media(prefers-reduced-motion:reduce){.svc_photo,.svc_photo img,.svc_panel:not([hidden]){animation:none;transition:none}}
 
 @media(max-width:1100px){.flow_list li .step{position:static;margin:0}}
-/* ヘッダーの常設お問い合わせリンク */
-#global_menu{margin-left:auto}
-.contact-cta{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:9px;margin-left:30px;padding:0 24px;height:46px;border-radius:999px;background:#ffda55;color:var(--ink);font:700 15px/1 var(--jp);letter-spacing:.04em;white-space:nowrap;transition:background-color .22s}
-.contact-cta:hover,.contact-cta:active{background:#ffc833}
-.contact-cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* お問い合わせはメインメニューの最後の項目 */
+#global_menu ul{align-items:center}
+#global_menu a.contact-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 24px;height:46px;border:0;border-radius:999px;background:#ffda55;color:var(--ink);font:700 15px/1 var(--jp);letter-spacing:.04em;white-space:nowrap;transition:background-color .22s}
+#global_menu a.contact-cta:hover,#global_menu a.contact-cta:active{background:#ffc833}
+#global_menu a.contact-cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #contact_form{scroll-margin-top:20px}
 @media(min-width:901px) and (max-width:1170px){
- #header{padding:0 2vw} #header .logo img{height:3.9vw} #global_menu ul{gap:1.65vw} #global_menu a{font-size:1.31vw} .contact-cta{margin-left:2vw;padding:0 17px;font-size:14px}
+ #header{padding:0 2vw} #header .logo img{height:3.9vw} #global_menu ul{gap:1.65vw} #global_menu a{font-size:1.31vw} #global_menu a.contact-cta{padding:0 17px;font-size:14px}
 }
 @media(max-width:900px){
- #header{padding:0 5px 0 14px} #header .logo img{height:min(38px,9.4vw)}
- .contact-cta{margin-left:auto;margin-right:4px;padding:0 15px;gap:6px;font-size:13px;height:44px;letter-spacing:0}
- .contact-cta svg{width:16px} #menu_button{flex:none}
+ #global_menu ul{align-items:stretch}
+ #global_menu{visibility:hidden;transition:max-height .4s,visibility 0s .4s}
+ .menu_open #global_menu{visibility:visible;transition-delay:0s;max-height:calc(100dvh - var(--header));overflow-y:auto}
+ #global_menu li:last-child{padding:18px 0 4px;text-align:center}
+ #global_menu a.contact-cta{width:min(100%,260px)}
 }
-@media(max-width:355px){#header{padding-left:8px}.contact-cta{padding:0 10px;margin-right:0;font-size:12px;gap:4px}}
