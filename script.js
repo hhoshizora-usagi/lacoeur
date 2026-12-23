@@ -21,6 +21,13 @@
       if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}
     });
   });
+  var serviceMenu=document.querySelector('#global_menu details');
+  var panel=serviceMenu.querySelector('.mega');
+  serviceMenu.addEventListener('toggle',function(){if(serviceMenu.open)panel.scrollTop=0;});
+  btn.addEventListener('click',function(){document.getElementById('global_menu').scrollTop=0;});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.body.classList.contains('menu_open')&&!serviceMenu.open){btn.click();btn.focus();}
+  },true);
   // スクロールで表示（GENESISの inview）
   var items=document.querySelectorAll('.inview');
   if('IntersectionObserver' in window){
