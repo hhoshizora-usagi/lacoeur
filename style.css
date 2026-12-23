@@ -424,3 +424,23 @@ ul,ol{list-style:none}
  #global_menu li:last-child{padding:18px 0 4px;text-align:center}
  #global_menu a.contact-cta{width:min(100%,260px)}
 }
+
+/* 共通ナビゲーション */
+#global_menu a:not(.contact-cta),#global_menu summary{font:500 15px/1.5 var(--jp);letter-spacing:.04em}
+.services-nav{position:relative;color:var(--ink)}
+.services-nav summary{cursor:pointer;list-style:none;white-space:nowrap}
+.services-nav summary::-webkit-details-marker{display:none}
+.services-nav summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 3px 4px 10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.services-nav[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.services-nav[open] summary,.services-nav summary:hover,.services-nav:has(.current) summary{color:var(--accent)}
+.services-nav div{position:absolute;z-index:3;left:50%;transform:translateX(-50%);top:calc(100% + 14px);width:220px;padding:8px;background:white;border:1px solid var(--line);box-shadow:0 10px 25px #0001}
+#footer .services-nav div{top:auto;bottom:calc(100% + 12px)}
+#footer .menu ul{align-items:center;font-size:14px}
+#global_menu .services-nav div a,#footer .services-nav div a{display:block;padding:12px 14px;font-size:14px;line-height:1.5;border:none}
+.services-nav div a:hover,.services-nav div a:focus-visible{background:oklch(97% .006 75)}
+@media(max-width:900px){
+ #global_menu summary{padding:16px 0;border-bottom:1px solid var(--line)}
+ #footer .menu ul{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
+ #footer .menu li:has(details[open]){grid-column:1/-1}
+ #footer .services-nav div,#global_menu .services-nav div{position:static;transform:none;width:auto;box-shadow:none;border:0;border-left:1px solid var(--line);padding:0;margin:8px 0}
+}

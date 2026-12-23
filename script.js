@@ -9,9 +9,18 @@
     btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
   });
   document.querySelectorAll('#global_menu a').forEach(function(a){
-    a.addEventListener('click',function(){document.body.classList.remove('menu_open');btn.setAttribute('aria-expanded','false');});
+    a.addEventListener('click',function(){document.body.classList.remove('menu_open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','メニューを開く');});
   });
 
+  document.querySelectorAll('.services-nav').forEach(function(menu){
+    document.addEventListener('click',function(e){
+      if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false;
+    });
+    document.addEventListener('focusin',function(e){if(!menu.contains(e.target))menu.open=false;});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}
+    });
+  });
   // スクロールで表示（GENESISの inview）
   var items=document.querySelectorAll('.inview');
   if('IntersectionObserver' in window){
