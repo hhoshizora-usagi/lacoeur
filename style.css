@@ -444,3 +444,18 @@ ul,ol{list-style:none}
  #footer .menu li:has(details[open]){grid-column:1/-1}
  #footer .services-nav div,#global_menu .services-nav div{position:static;transform:none;width:auto;box-shadow:none;border:0;border-left:1px solid var(--line);padding:0;margin:8px 0}
 }
+
+.svc_rows h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+.svc_rows h3 a:focus-visible::after{outline:2px solid var(--c)}
+.detail{padding:calc(var(--header) + 36px) 0 65px;color:var(--ink)}
+.detail nav{font-size:14px}.detail nav a:hover{text-decoration:underline}
+.detail .intro,.detail .story{display:grid;grid-template-columns:40% 54%;gap:6%;align-items:center;padding:46px 0 62px}
+.detail .category{color:var(--tone);font:700 16px/1.5 var(--en);letter-spacing:.16em}
+.detail h1{font-size:clamp(30px,3.6vw,52px);line-height:1.45;margin:13px 0 24px}
+.detail .arrow_link{margin-top:32px;font-size:16px;gap:12px}.detail .circle{flex:none}
+.detail figcaption{text-align:right;font-size:12px;margin-top:5px;color:var(--body)}
+.detail .story{align-items:start;border-block:1px solid var(--line)}
+.detail h2{font-size:clamp(22px,2.1vw,30px);line-height:1.7;text-wrap:pretty}
+.detail h3{font-size:15px;margin-top:24px;color:var(--accent)}
+.detail .more{display:flex;gap:14px 32px;flex-wrap:wrap;padding-top:32px}.detail .more a:last-child{margin-left:auto}
+@media(max-width:900px){.detail .intro,.detail .story{grid-template-columns:100%;gap:24px;padding:30px 0}.detail .more{flex-direction:column}.detail .more a:last-child{margin:0}.detail .arrow_link{margin-top:18px;font-size:14px}.detail h1{margin:8px 0 12px}.detail{padding-top:calc(var(--header) + 22px)}}

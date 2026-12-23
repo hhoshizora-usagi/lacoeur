@@ -52,7 +52,8 @@
       if(n){e.preventDefault();select(tabs[(i+n+tabs.length)%tabs.length],true);}
     });
   });
-  if(tabs.length)select(tabs[0]);
+  var params=new URLSearchParams(location.search);
+  if(tabs.length)select(tabs.find(function(t){return t.id==='tab-'+params.get('category');})||tabs[0]);
 
   // ページトップ＋メニューの現在地（トップページのみ）
   var top=document.getElementById('return_top');
@@ -69,6 +70,8 @@
   // お問い合わせ：メールソフトを開く
   var form=document.getElementById('contact_form');
   if(!form)return;
+  var categoryIndex={'logo': 0, 'cards': 1, 'novelty': 3, 'leaflet': 2, 'brochure': 2, 'sign': 3, 'exhibition': 3, 'website': 4, 'photography': 5, 'video': 5}[params.get('service')];
+  if(Number.isInteger(categoryIndex))form.elements.type.selectedIndex=categoryIndex;
   var note=document.getElementById('form_note');
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
