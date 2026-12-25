@@ -477,3 +477,15 @@ main.detail{padding:var(--header) 0 0}
 
 
 @media(min-width:901px) and (max-width:1100px){#contact_banner a,#contact_banner a+a{aspect-ratio:auto;min-height:17.25vw}}
+
+#global_menu .mega .service-group ul[hidden]{display:none}
+#global_menu .mega button.group-photo{width:100%;text-align:left;cursor:pointer;background:var(--ink);border-radius:0;color:white}
+.mega .group-label{position:absolute;inset:0;padding:6%;font:500 14px/1.5 var(--jp);background:linear-gradient(110deg,rgba(var(--shade),.98),rgba(var(--shade),.12)),linear-gradient(90deg,#11182770,transparent)}
+.mega .group-label span{display:block;font:700 clamp(24px,2.5vw,36px)/1.15 var(--en);letter-spacing:-.02em;margin-bottom:6px}
+.mega .switch{position:absolute;bottom:12px;right:14px;width:34px;height:34px;border-radius:50%;background:white;color:var(--ink);display:grid;place-items:center}
+.mega .switch:before,.mega .switch:after{content:'';grid-area:1/1;width:14px;height:2px;background:currentColor}
+.mega .switch:after{transform:rotate(90deg)}
+.mega [aria-expanded=true] .switch:after{display:none}
+.mega button:is(:hover,[aria-expanded=true]) .switch{background:var(--ink);color:white;box-shadow:0 0 0 1px white}
+.mega button.group-photo:focus-visible{outline:3px solid #ffda55;outline-offset:-4px}
+@media(max-width:900px){.mega .service-grid{gap:12px}.mega .group-label span{font-size:clamp(22px,6.8vw,30px)}}

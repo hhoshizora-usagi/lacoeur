@@ -73,3 +73,22 @@
     note.textContent='※ メールソフトが開きます。内容を確認して送信してください。';note.style.color='';
   });
 })();
+
+(function(){
+  var menu=document.querySelector('#global_menu .services-nav');
+  var cards=menu.querySelectorAll('button.group-photo');
+  function show(active){
+    cards.forEach(function(card){
+      card.setAttribute('aria-expanded',String(card===active));
+      document.getElementById(card.getAttribute('aria-controls')).hidden=card!==active;
+    });
+  }
+  cards.forEach(function(card){
+    card.addEventListener('click',function(){
+      var expand=card.getAttribute('aria-expanded')==='false';
+      show(expand ? card : null);
+      if(expand && matchMedia('(max-width:900px)').matches) card.parentElement.scrollIntoView({block:'nearest'});
+    });
+  });
+  menu.addEventListener('toggle',function(){if(!menu.open)show(null);});
+})();
