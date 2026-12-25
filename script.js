@@ -22,23 +22,23 @@
     });
   });
   var trigger=document.getElementById('service-toggle');
-  var drawer=document.getElementById('service-panel');
-  var nav=document.getElementById('global_menu');
-  btn.addEventListener('click',function(){nav.scrollTop=0;});
-  trigger.addEventListener('click',function(){
-    trigger.setAttribute('aria-expanded','true');
-    drawer.showModal();drawer.scrollTop=0;
-  });
-  drawer.addEventListener('close',function(){trigger.setAttribute('aria-expanded','false');});
-  drawer.addEventListener('click',function(e){
-    var link=e.target.closest('a');
-    if(link || e.target.closest('button') || (e.target===drawer && e.clientX<drawer.getBoundingClientRect().left)){
-      drawer.close();
-      if(link && document.body.classList.contains('menu_open'))btn.click();
-    }
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&!drawer.open&&document.body.classList.contains('menu_open')){btn.click();btn.focus();}
+  var panel=document.getElementById('service-panel'),host=trigger.parentElement;
+  var desktop=matchMedia('(min-width:901px) and (hover:hover)');
+  var pinned=false;
+  function show(open){
+    if(open && panel.hidden)panel.scrollTop=0;
+    panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
+    if(!open)pinned=false;
+  }
+  host.addEventListener('mouseenter',function(){if(desktop.matches)show(true);});
+  host.addEventListener('mouseleave',function(){if(desktop.matches&&!panel.contains(document.activeElement))show(false);});
+  trigger.addEventListener('click',function(){pinned=panel.hidden || (desktop.matches&&!pinned);show(pinned);});
+  document.addEventListener('click',function(e){if(!host.contains(e.target)||e.target.closest('a'))show(false);});
+  document.addEventListener('focusin',function(e){if(!host.contains(e.target))show(false);});
+  btn.addEventListener('click',function(){document.getElementById('global_menu').scrollTop=0;});
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
+    if(!panel.hidden){show(false);trigger.focus();}
+    else if(document.body.classList.contains('menu_open')){btn.click();btn.focus();}
   });
   // スクロールで表示（GENESISの inview）
   var items=document.querySelectorAll('.inview');
