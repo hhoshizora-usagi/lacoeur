@@ -21,13 +21,25 @@
       if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}
     });
   });
-  var serviceMenu=document.querySelector('#global_menu details');
-  var panel=serviceMenu.querySelector('.mega');
-  serviceMenu.addEventListener('toggle',function(){if(serviceMenu.open)panel.scrollTop=0;});
-  btn.addEventListener('click',function(){document.getElementById('global_menu').scrollTop=0;});
+  var trigger=document.getElementById('service-toggle');
+  var drawer=document.getElementById('service-panel');
+  var nav=document.getElementById('global_menu');
+  btn.addEventListener('click',function(){nav.scrollTop=0;});
+  trigger.addEventListener('click',function(){
+    trigger.setAttribute('aria-expanded','true');
+    drawer.showModal();drawer.scrollTop=0;
+  });
+  drawer.addEventListener('close',function(){trigger.setAttribute('aria-expanded','false');});
+  drawer.addEventListener('click',function(e){
+    var link=e.target.closest('a');
+    if(link || e.target.closest('button') || (e.target===drawer && e.clientX<drawer.getBoundingClientRect().left)){
+      drawer.close();
+      if(link && document.body.classList.contains('menu_open'))btn.click();
+    }
+  });
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&document.body.classList.contains('menu_open')&&!serviceMenu.open){btn.click();btn.focus();}
-  },true);
+    if(e.key==='Escape'&&!drawer.open&&document.body.classList.contains('menu_open')){btn.click();btn.focus();}
+  });
   // スクロールで表示（GENESISの inview）
   var items=document.querySelectorAll('.inview');
   if('IntersectionObserver' in window){
@@ -72,23 +84,4 @@
     location.href='mailto:info@lacoeur-inc.com?subject='+encodeURIComponent('【お問い合わせ】'+f.type.value)+'&body='+encodeURIComponent(body);
     note.textContent='※ メールソフトが開きます。内容を確認して送信してください。';note.style.color='';
   });
-})();
-
-(function(){
-  var menu=document.querySelector('#global_menu .services-nav');
-  var cards=menu.querySelectorAll('button.group-photo');
-  function show(active){
-    cards.forEach(function(card){
-      card.setAttribute('aria-expanded',String(card===active));
-      document.getElementById(card.getAttribute('aria-controls')).hidden=card!==active;
-    });
-  }
-  cards.forEach(function(card){
-    card.addEventListener('click',function(){
-      var expand=card.getAttribute('aria-expanded')==='false';
-      show(expand ? card : null);
-      if(expand && matchMedia('(max-width:900px)').matches) card.parentElement.scrollIntoView({block:'nearest'});
-    });
-  });
-  menu.addEventListener('toggle',function(){if(!menu.open)show(null);});
 })();
